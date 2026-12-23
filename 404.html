@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Agenda das famílias mudou de endereço</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://agendadasfamilias.github.io/">
+<script>
+// Forwards every old link to the same page on the new address, taking along the events saved on this one (?g=id,id).
+{
+  const to = new URL('https://agendadasfamilias.github.io' + (location.pathname.replace(/^\/agenda-familias-porto(?=\/|$)/, '') || '/'));
+  to.search = location.search;
+  to.hash = location.hash;
+  try {
+    const ids = JSON.parse(localStorage.getItem('afp-saved') || '[]');
+    if (ids.length) to.searchParams.set('g', ids.slice(0, 300).join(','));
+  } catch (e) {}
+  location.replace(to);
+}
+</script>
+<style>body{font:18px/1.5 system-ui,sans-serif;margin:15vh auto;max-width:30em;padding:0 20px;background:#f3ece0;color:#141414}a{color:inherit;font-weight:700}</style>
+</head>
+<body>
+<h1>A agenda mudou de endereço</h1>
+<p>Agora está em <a href="https://agendadasfamilias.github.io/">agendadasfamilias.github.io</a>.</p>
+</body>
+</html>
